@@ -15,7 +15,7 @@ jobs:
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           xcrun --sdk iphoneos clang -arch arm64 -isysroot "$SDK" \
             -miphoneos-version-min=11.0 -fobjc-arc -O2 \
-            -dynamiclib -framework Foundation \
+            -dynamiclib -framework Foundation -framework UIKit -framework QuartzCore \
             -install_name @executable_path/Frameworks/OraFN.dylib \
             -o OraFN.dylib OraFN.m
           file OraFN.dylib
